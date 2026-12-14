@@ -1,0 +1,5 @@
+[
+  { "name": "Margherita", "priceCents": 1050, "quantity": 2 },
+  { "name": "Calzone", "priceCents": 1300, "quantity": 1 },
+  { "name": "Tiramisu", "priceCents": 650, "quantity": 3 }
+]

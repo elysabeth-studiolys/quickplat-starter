@@ -1,0 +1,10 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// P3 : décrire ici les modèles User, Restaurant, Dish, puis Order, OrderItem, RefreshToken

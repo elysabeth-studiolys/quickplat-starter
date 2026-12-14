@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      # Superutilisateur réservé à l'administration (création des rôles au premier démarrage)
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: postgres
+      # Mots de passe des rôles applicatifs, lus par sql/docker/00-init-roles.sh
+      QP_OWNER_PASSWORD: ${QP_OWNER_PASSWORD:-owner_dev_password}
+      QP_API_PASSWORD: ${QP_API_PASSWORD:-api_dev_password}
+      QP_REPORTING_PASSWORD: ${QP_REPORTING_PASSWORD:-reporting_dev_password}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/docker:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
